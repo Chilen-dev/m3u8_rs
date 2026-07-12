@@ -1,4 +1,5 @@
 #![doc = include_str!("../README.md")]
+#[cfg(feature = "parser")]
 pub mod parser;
 #[cfg(test)]
 mod tests;

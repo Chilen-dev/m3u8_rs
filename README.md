@@ -9,7 +9,9 @@ and is therefore not fully compliant with the
 # Examples
 ```rust
 # use std::{time::Duration, path::PathBuf};
-use m3u8::{MediaSegment, MediaPlaylist, parser::parse_media_playlist};
+use m3u8::{MediaSegment, MediaPlaylist};
+#[cfg(feature = "parser")]
+use m3u8::parser::parse_media_playlist;
 let mut pl = MediaPlaylist::default();
 assert_eq!(pl.clone().serialize(), String::from("#EXTM3U"));
 
@@ -29,6 +31,7 @@ pl.segments.push( MediaSegment {
     title: Some(String::from("Hello!")),
 });
 let serialized = pl.clone().serialize();
+#[cfg(feature = "parser")]
 assert_eq!(parse_media_playlist(&serialized), Ok(("", pl)));
 assert_eq!(serialized, String::from("#EXTM3U
 #EXTINF:69

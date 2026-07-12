@@ -1,6 +1,8 @@
 use std::{path::PathBuf, time::Duration};
 
-use crate::{MediaPlaylist, MediaSegment, parser::parse_media_playlist};
+#[cfg(feature = "parser")]
+use crate::parser::parse_media_playlist;
+use crate::{MediaPlaylist, MediaSegment};
 
 #[test]
 fn serialize_empty_playlist() {
@@ -8,6 +10,7 @@ fn serialize_empty_playlist() {
         MediaPlaylist::default().serialize(),
         String::from("#EXTM3U")
     );
+    #[cfg(feature = "parser")]
     assert_eq!(
         parse_media_playlist(MediaPlaylist::default().serialize().as_str()),
         Ok(("", MediaPlaylist::default()))
@@ -48,5 +51,6 @@ fn serialize_with_playlists() {
     );
 
     assert_eq!(playlist.clone().serialize(), expected_content);
+    #[cfg(feature = "parser")]
     assert_eq!(parse_media_playlist(&expected_content), Ok(("", playlist)));
 }

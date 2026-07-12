@@ -1,8 +1,8 @@
 doc:
-	cargo doc --no-deps -p m3u8 --all-features
+	cargo doc --no-deps -p m3u8_rs --all-features
 
 open-doc:
-	cargo doc --no-deps -p m3u8 --all-features --open
+	cargo doc --no-deps -p m3u8_rs --all-features --open
 
 test:
 	cargo test

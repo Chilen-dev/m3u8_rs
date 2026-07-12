@@ -41,7 +41,7 @@ jobs:
         run: rustup update ${{ matrix.toolchain }} && rustup default ${{ matrix.toolchain }}
 
       - name: Generate rustdoc documentation
-        run: cargo doc --no-deps -p m3u8
+        run: cargo doc --no-deps -p m3u8_rs
 
       - run: mkdir -p publish/
       - run: cp -r ./target/doc/* ./publish/

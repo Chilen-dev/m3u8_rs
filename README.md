@@ -1,4 +1,4 @@
-# M3U8
+# m3u8_rs
 
 Simple parsing and serializing library for M3U8 media playlists.
 
@@ -11,9 +11,9 @@ Docs can be found [here](https://tpaau.github.io/m3u8_rs/m3u8_rs)
 # Examples
 ```rust
 # use std::{time::Duration, path::PathBuf};
-use m3u8::{MediaSegment, MediaPlaylist};
+use m3u8_rs::{MediaSegment, MediaPlaylist};
 #[cfg(feature = "parser")]
-use m3u8::parser::parse_media_playlist;
+use m3u8_rs::parser::parse_media_playlist;
 let mut pl = MediaPlaylist::default();
 assert_eq!(pl.clone().serialize(), String::from("#EXTM3U"));
 

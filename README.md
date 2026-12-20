@@ -6,8 +6,6 @@ The parser implemented in this library is limited in scope to what is needed for
 and is therefore not fully compliant with the
 [HTTPS Live Streaming standard](https://datatracker.ietf.org/doc/html/draft-pantos-hls-rfc8216bis-22).
 
-Docs can be found [here](https://tpaau.github.io/m3u8_rs/m3u8_rs)
-
 # Examples
 ```rust
 # use std::{time::Duration, path::PathBuf};
